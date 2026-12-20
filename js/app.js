@@ -32,9 +32,11 @@
   function renderTopicGrid() {
     topicGrid.innerHTML = "";
     TOPICS.forEach((topic) => {
+      const wordCount = topic.text.trim().split(/\s+/).length;
       const card = document.createElement("button");
       card.className = "topic-card";
       card.innerHTML = `
+        <span class="word-count-badge">${wordCount} words</span>
         <span class="topic-category">${topic.category}</span>
         <h3>${topic.title}</h3>
         <p>${topic.text.slice(0, 90)}&hellip;</p>

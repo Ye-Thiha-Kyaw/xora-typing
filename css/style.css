@@ -80,6 +80,7 @@ body {
 }
 
 .topic-card {
+  position: relative;
   background: var(--panel);
   border: 1px solid var(--panel-border);
   border-radius: var(--radius);
@@ -89,6 +90,17 @@ body {
   color: var(--text);
   font-family: inherit;
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.word-count-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 .topic-card:hover {
   transform: translateY(-3px);
