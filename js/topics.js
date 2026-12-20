@@ -46,5 +46,17 @@ const TOPICS = [
     category: "Environment",
     title: "Pollution",
     text: "Pollution is one of the biggest environmental problems in the world. There are different types of pollution, like air pollution, water pollution, and plastic pollution. For example, in Bangkok, traffic and vehicle emissions contribute to air pollution that can affect people's health. Water pollution and plastic waste also harm marine animals and the natural environment. To solve these problems, people should use public transportation, avoid single-use plastics, and recycle more. I believe everyone should take responsibility for keeping our environment clean and safe for the future."
+  },
+  {
+    id: "lifestyle-pets",
+    category: "Lifestyle",
+    title: "Pets",
+    text: "I believe pets play an important role in many people's lives because they provide companionship, happiness and emotional support. Mostly, dogs and cats are among the most popular pets, but some people also prefer keeping birds, rabbits, or other animals. In my opinion, having a pet brings several benefits. Firstly, pets can help people reduce stress, and feel less lonely, especially those who live alone. Secondly, taking care of animals teaches people important qualities such as responsibility, patience, and kindness. On the other hand, owning a pet is not always easy. Pet owners need to provide healthy food, clean water, proper shelter, and regular veterinary care. They also need to spend enough time with their pets because animals need attention and affection. Overall, I believe pets are more than just animals. They can become important members of our families and bring unconditional love into our lives. That's why I think everyone should understand the responsibility before deciding to keep a pet."
+  },
+  {
+    id: "business-local-business",
+    category: "Business & Economy",
+    title: "Local Business",
+    text: "I believe local business play an important role in society because they support the local economy, create job opportunities, and provide convenient services for people. Firstly, local business help improve the economy by providing employment opportunities for local residents. Secondly, local businesses often provide friendly and personalized customer service. They may understand customers' preferences and offer unique products or services. Moreover, local businesses help preserve cultural traditions. For instance, traditional restaurants and handmade product shops allow people to experience local culture. They can also attract tourists who want to explore the lifestyle of a particular community. On the other hand, local businesses face some challenges, especially from large companies and online shopping platforms. Personally, people can support local businesses by purchasing their products, recommending them to friends, and sharing positive reviews on social media. Overall, supporting local businesses is not just about shopping. It is also about helping local people, strengthening the economy, and preserving cultural identity."
   }
 ];
