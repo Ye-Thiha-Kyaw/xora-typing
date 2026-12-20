@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Xora Typing</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+<div class="bg-glow bg-glow-3"></div>
+
+<div id="app">
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Xora Typing</span>
+    </div>
+    <p class="brand-sub">Practice your speed and accuracy, one topic at a time.</p>
+  </header>
+
+  <main>
+
+    <!-- SCREEN 1: Topic selection -->
+    <section id="screen-topics" class="screen active">
+      <h2 class="screen-title">Choose a topic</h2>
+      <div class="topic-grid" id="topicGrid"></div>
+    </section>
+
+    <!-- SCREEN 2: Timer setup -->
+    <section id="screen-setup" class="screen">
+      <button class="btn-link" id="backToTopics">&larr; Back to topics</button>
+      <h2 class="screen-title" id="setupTitle">Topic</h2>
+      <p class="setup-preview" id="setupPreview"></p>
+
+      <div class="timer-picker">
+        <p class="timer-label">Set your time for this topic</p>
+        <div class="preset-row" id="presetRow">
+          <button class="preset-btn" data-min="0.5">30s</button>
+          <button class="preset-btn" data-min="1">1 min</button>
+          <button class="preset-btn active" data-min="2">2 min</button>
+          <button class="preset-btn" data-min="3">3 min</button>
+          <button class="preset-btn" data-min="5">5 min</button>
+        </div>
+        <div class="custom-row">
+          <label for="customMinutes">Custom (minutes)</label>
+          <input type="number" id="customMinutes" min="0.5" max="30" step="0.5" value="2" />
+        </div>
+      </div>
+
+      <button class="btn-primary" id="startTestBtn">Start Typing Test</button>
+    </section>
+
+    <!-- SCREEN 3: Typing test -->
+    <section id="screen-typing" class="screen">
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-value" id="statTime">--</span>
+          <span class="stat-label">time left</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statWpm">0</span>
+          <span class="stat-label">wpm</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statAccuracy">100%</span>
+          <span class="stat-label">accuracy</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statErrors">0</span>
+          <span class="stat-label">typos</span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="type-box" id="typeBox">
+        <div class="text-display" id="textDisplay"></div>
+      </div>
+
+      <input type="text" id="hiddenInput" class="hidden-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+
+      <p class="type-hint" id="typeHint">Click the text above and start typing to begin.</p>
+      <button class="btn-link" id="quitTestBtn">&larr; Give up and choose another topic</button>
+    </section>
+
+    <!-- SCREEN 4: Results -->
+    <section id="screen-result" class="screen">
+      <h2 class="screen-title">Nice work!</h2>
+      <p class="result-topic" id="resultTopic"></p>
+
+      <div class="result-grid">
+        <div class="result-card result-highlight">
+          <span class="result-value" id="resultWpm">0</span>
+          <span class="result-label">Words Per Minute</span>
+        </div>
+        <div class="result-card">
+          <span class="result-value" id="resultAccuracy">0%</span>
+          <span class="result-label">Accuracy</span>
+        </div>
+        <div class="result-card">
+          <span class="result-value" id="resultTypos">0</span>
+          <span class="result-label">Typos Made</span>
+        </div>
+        <div class="result-card">
+          <span class="result-value" id="resultTime">0s</span>
+          <span class="result-label">Time Taken</span>
+        </div>
+      </div>
+
+      <div class="coach-row">
+        <div class="coach-avatar" aria-hidden="true">
+          <img src="assets/suga.png" alt="" />
+        </div>
+        <p class="speech-bubble" id="resultFeedback"></p>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-secondary" id="retryBtn">Try Same Topic Again</button>
+        <button class="btn-primary" id="newTopicBtn">Choose New Topic</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/topics.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
