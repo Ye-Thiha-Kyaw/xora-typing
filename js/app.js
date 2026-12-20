@@ -13,8 +13,10 @@
 
   // ---------- State ----------
   let currentTopic = null;
+  let timerMode = "timed"; // "timed" | "free"
   let durationSeconds = 120;
   let timeLeft = 0;
+  let elapsedDisplaySeconds = 0;
   let timerId = null;
   let startedAt = null;
   let finished = false;
@@ -46,6 +48,7 @@
   const setupPreview = document.getElementById("setupPreview");
   const presetRow = document.getElementById("presetRow");
   const customMinutes = document.getElementById("customMinutes");
+  const freeModeBtn = document.getElementById("freeModeBtn");
   const startTestBtn = document.getElementById("startTestBtn");
   const backToTopics = document.getElementById("backToTopics");
 
@@ -53,26 +56,46 @@
     currentTopic = topic;
     setupTitle.textContent = topic.title;
     setupPreview.textContent = topic.text;
+
+    // Reset the time picker to its default (2 min, timed) each time a new topic opens.
+    timerMode = "timed";
+    freeModeBtn.classList.remove("active");
+    presetRow.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+    presetRow.querySelector('[data-min="2"]').classList.add("active");
+    customMinutes.value = 2;
+
     showScreen("setup");
   }
 
   presetRow.addEventListener("click", (e) => {
     const btn = e.target.closest(".preset-btn");
     if (!btn) return;
+    timerMode = "timed";
+    freeModeBtn.classList.remove("active");
     presetRow.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     customMinutes.value = btn.dataset.min;
   });
 
   customMinutes.addEventListener("input", () => {
+    timerMode = "timed";
+    freeModeBtn.classList.remove("active");
     presetRow.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+  });
+
+  freeModeBtn.addEventListener("click", () => {
+    timerMode = "free";
+    presetRow.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+    freeModeBtn.classList.add("active");
   });
 
   backToTopics.addEventListener("click", () => showScreen("topics"));
 
   startTestBtn.addEventListener("click", () => {
-    const minutes = parseFloat(customMinutes.value) || 2;
-    durationSeconds = Math.max(5, Math.round(minutes * 60));
+    if (timerMode === "timed") {
+      const minutes = parseFloat(customMinutes.value) || 2;
+      durationSeconds = Math.max(5, Math.round(minutes * 60));
+    }
     beginTypingTest();
   });
 
@@ -82,6 +105,7 @@
   const typeBox = document.getElementById("typeBox");
   const typeHint = document.getElementById("typeHint");
   const statTime = document.getElementById("statTime");
+  const statTimeLabel = document.getElementById("statTimeLabel");
   const statWpm = document.getElementById("statWpm");
   const statAccuracy = document.getElementById("statAccuracy");
   const statErrors = document.getElementById("statErrors");
@@ -105,12 +129,21 @@
     finished = false;
     startedAt = null;
     timeLeft = durationSeconds;
+    elapsedDisplaySeconds = 0;
     cumulativeTypos = 0;
     totalKeystrokes = 0;
     previousValueLength = 0;
     hiddenInput.value = "";
     typeHint.textContent = "Click the text above and start typing to begin.";
-    statTime.textContent = formatTime(timeLeft);
+
+    if (timerMode === "free") {
+      statTimeLabel.textContent = "time elapsed";
+      statTime.textContent = formatTime(0);
+    } else {
+      statTimeLabel.textContent = "time left";
+      statTime.textContent = formatTime(timeLeft);
+    }
+
     statWpm.textContent = "0";
     statAccuracy.textContent = "100%";
     statErrors.textContent = "0";
@@ -136,10 +169,15 @@
     if (timerId) return;
     startedAt = Date.now();
     timerId = setInterval(() => {
-      timeLeft -= 1;
-      statTime.textContent = formatTime(Math.max(0, timeLeft));
-      if (timeLeft <= 0) {
-        finishTest();
+      if (timerMode === "free") {
+        elapsedDisplaySeconds += 1;
+        statTime.textContent = formatTime(elapsedDisplaySeconds);
+      } else {
+        timeLeft -= 1;
+        statTime.textContent = formatTime(Math.max(0, timeLeft));
+        if (timeLeft <= 0) {
+          finishTest();
+        }
       }
     }, 1000);
   }
@@ -247,12 +285,12 @@
     resultAccuracy.textContent = `${accuracy}%`;
     resultTypos.textContent = cumulativeTypos;
     resultTime.textContent = `${Math.round(elapsedSeconds)}s`;
-    resultFeedback.textContent = buildFeedback(wpm, accuracy, cumulativeTypos, value.length, target.length);
+    resultFeedback.textContent = buildFeedback(wpm, accuracy, cumulativeTypos, value.length, target.length, timerMode);
 
     showScreen("result");
   }
 
-  function buildFeedback(wpm, accuracy, typos, typedLen, targetLen) {
+  function buildFeedback(wpm, accuracy, typos, typedLen, targetLen, mode) {
     const finishedAll = typedLen >= targetLen;
     let speed;
     if (wpm >= 60) speed = "That's a very fast typing speed!";
@@ -269,9 +307,14 @@
       ? "You made no typos at all."
       : `You made ${typos} typo${typos === 1 ? "" : "s"} along the way.`;
 
-    const doneNote = finishedAll
-      ? "You finished the whole passage before time ran out!"
-      : "Time ran out before you finished the passage — that's okay, try again to beat it.";
+    let doneNote;
+    if (mode === "free") {
+      doneNote = "You finished the whole passage, typing at your own pace!";
+    } else if (finishedAll) {
+      doneNote = "You finished the whole passage before time ran out!";
+    } else {
+      doneNote = "Time ran out before you finished the passage — that's okay, try again to beat it.";
+    }
 
     return `${speed} ${acc} ${typoNote} ${doneNote}`;
   }
