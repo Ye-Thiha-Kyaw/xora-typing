@@ -24,6 +24,7 @@
   let totalKeystrokes = 0;
   let previousValueLength = 0;
   let charSpans = [];
+  let feedbackTypeInterval = null;
 
   // ---------- Screen 1: topic grid ----------
   const topicGrid = document.getElementById("topicGrid");
@@ -285,13 +286,44 @@
     resultAccuracy.textContent = `${accuracy}%`;
     resultTypos.textContent = cumulativeTypos;
     resultTime.textContent = `${Math.round(elapsedSeconds)}s`;
-    resultFeedback.textContent = buildFeedback(wpm, accuracy, cumulativeTypos, value.length, target.length, timerMode);
+    streamFeedback(buildFeedback(wpm, accuracy, cumulativeTypos, value.length, target.length, timerMode));
 
     showScreen("result");
   }
 
+  // Reveals the feedback text one word at a time, like a streaming chat reply,
+  // with a blinking cursor while it's still "typing".
+  function streamFeedback(text) {
+    clearInterval(feedbackTypeInterval);
+    const words = text.split(" ");
+    let i = 0;
+    resultFeedback.textContent = "";
+    resultFeedback.classList.add("is-streaming");
+    feedbackTypeInterval = setInterval(() => {
+      resultFeedback.textContent += (i === 0 ? "" : " ") + words[i];
+      i += 1;
+      if (i >= words.length) {
+        clearInterval(feedbackTypeInterval);
+        feedbackTypeInterval = null;
+        resultFeedback.classList.remove("is-streaming");
+      }
+    }, 70);
+  }
+
+  const COMPLIMENTS = [
+    "Well done, Xora!",
+    "Great job!",
+    "Nice work!",
+    "Awesome effort!",
+    "You're on a roll!",
+    "Impressive typing!",
+    "Way to go!",
+    "Fantastic focus!",
+  ];
+
   function buildFeedback(wpm, accuracy, typos, typedLen, targetLen, mode) {
     const finishedAll = typedLen >= targetLen;
+    const compliment = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
     let speed;
     if (wpm >= 60) speed = "That's a very fast typing speed!";
     else if (wpm >= 40) speed = "That's a solid, above-average typing speed.";
@@ -316,7 +348,7 @@
       doneNote = "Time ran out before you finished the passage — that's okay, try again to beat it.";
     }
 
-    return `${speed} ${acc} ${typoNote} ${doneNote}`;
+    return `${compliment} ${speed} ${acc} ${typoNote} ${doneNote} 🩷`;
   }
 
   retryBtn.addEventListener("click", () => beginTypingTest());

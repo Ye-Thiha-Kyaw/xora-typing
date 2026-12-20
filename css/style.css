@@ -396,6 +396,19 @@ body {
   border-bottom: 1px solid var(--panel-border);
   transform: rotate(45deg);
 }
+.speech-bubble.is-streaming::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: cursor-blink 0.8s step-end infinite;
+}
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
 .result-actions {
   display: flex;
   gap: 12px;
