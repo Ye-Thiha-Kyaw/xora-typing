@@ -203,7 +203,6 @@ body {
 .free-mode-row {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: 14px;
   margin-top: 16px;
 }
@@ -431,6 +430,4 @@ body {
 @media (max-width: 560px) {
   .stats-bar { grid-template-columns: repeat(2, 1fr); }
   .text-display { font-size: 1.1rem; line-height: 1.9; }
-  .coach-avatar { width: 72px; height: 72px; }
-  .speech-bubble { font-size: 0.88rem; }
 }
